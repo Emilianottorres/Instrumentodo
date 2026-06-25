@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstrumenTodo - Presentación del Proyecto</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0d1117; color: #e6edf3; overflow: hidden; }
+    
+    .slide {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      padding: 4rem 6rem;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide.active { display: flex; }
+    
+    h1 { font-size: 3rem; margin-bottom: 1rem; color: #58a6ff; }
+    h2 { font-size: 2.2rem; margin-bottom: 1.5rem; color: #58a6ff; }
+    h3 { font-size: 1.4rem; margin-bottom: 1rem; color: #79c0ff; }
+    p { font-size: 1.3rem; line-height: 1.8; color: #c9d1d9; }
+    li { font-size: 1.2rem; line-height: 2; color: #c9d1d9; margin-left: 1.5rem; }
+    ul { list-style: none; }
+    ul li::before { content: "▸ "; color: #58a6ff; font-weight: bold; }
+    
+    .subtitle { font-size: 1.5rem; color: #8b949e; margin-bottom: 2rem; }
+    .highlight { color: #ffa657; font-weight: 600; }
+    .tech { color: #7ee787; }
+    .accent { color: #ff7b72; }
+    
+    code {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-family: 'Consolas', monospace;
+      font-size: 1rem;
+      color: #79c0ff;
+    }
+    
+    pre {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      font-family: 'Consolas', monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #c9d1d9;
+      margin: 1rem 0;
+    }
+    
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    
+    .three-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    
+    .card h3 { margin-bottom: 0.75rem; }
+    .card p { font-size: 1rem; }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+    
+    th, td {
+      padding: 0.7rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #30363d;
+    }
+    
+    th { color: #58a6ff; background: #161b22; }
+    td { color: #c9d1d9; }
+    
+    .diagram {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 2rem;
+      font-family: 'Consolas', monospace;
+      font-size: 1rem;
+      line-height: 1.8;
+      white-space: pre;
+      color: #79c0ff;
+    }
+    
+    .nav {
+      position: fixed;
+      bottom: 2rem;
+      right: 3rem;
+      display: flex;
+      gap: 1rem;
+      z-index: 100;
+    }
+    
+    .nav button {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #58a6ff;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .nav button:hover { background: #30363d; }
+    
+    .counter {
+      position: fixed;
+      bottom: 2.5rem;
+      left: 3rem;
+      color: #484f58;
+      font-size: 0.9rem;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 0.2rem;
+    }
+    .badge-blue { background: #1f3a5f; color: #58a6ff; }
+    .badge-green { background: #1a3a2a; color: #7ee787; }
+    .badge-orange { background: #3d2a1a; color: #ffa657; }
+    .badge-red { background: #3d1a1a; color: #ff7b72; }
+
+    .flow-arrow {
+      color: #ffa657;
+      font-size: 1.5rem;
+      margin: 0 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- SLIDE 1: Portada -->
+<div class="slide active">
+  <h1 style="font-size:4rem;">InstrumenTodo</h1>
+  <p class="subtitle">Tienda Virtual de Instrumentos Industriales</p>
+  <br>
+  <p>Sistema web de comercio electrónico con:</p>
+  <ul>
+    <li>Gestión de stock e inventario</li>
+    <li>Autenticación de usuarios y administradores</li>
+    <li>Operaciones CRUD completas</li>
+    <li>Seguimiento de envíos en tiempo real</li>
+    <li>Base de datos relacional</li>
+  </ul>
+  <br>
+  <p style="color:#484f58; font-size:1rem; margin-top:2rem;">
+    Desarrollado con Node.js v22+ | 0 dependencias externas
+  </p>
+</div>
+
+<!-- SLIDE 2: Problema y Solución -->
+<div class="slide">
+  <h2>Problema y Solución</h2>
+  <div class="two-cols">
+    <div>
+      <h3 style="color:#ff7b72;">Problema</h3>
+      <ul>
+        <li>Empresas industriales necesitan comprar instrumentos de medición y control</li>
+        <li>El proceso de compra es manual y lento</li>
+        <li>No hay seguimiento del estado del envío</li>
+        <li>Gestión de inventario desorganizada</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:#7ee787;">Solución: InstrumenTodo</h3>
+      <ul>
+        <li>Catálogo digital con búsqueda y filtros</li>
+        <li>Compra online con carrito y checkout</li>
+        <li>Tracking de envío paso a paso</li>
+        <li>Control automático de stock</li>
+        <li>Panel admin para gestión completa</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: Arquitectura General -->
+<div class="slide">
+  <h2>Arquitectura del Sistema</h2>
+  <p class="subtitle">Patrón Cliente-Servidor con API RESTful</p>
+  <div class="diagram">
+┌─────────────────────────────────────────────────────┐
+│              CLIENTE (Navegador Web)                  │
+│         HTML5 + CSS3 + JavaScript (SPA)              │
+└───────────────────────┬─────────────────────────────┘
+                        │  HTTP / JSON
+                        ▼
+┌─────────────────────────────────────────────────────┐
+│              SERVIDOR (Node.js v22)                   │
+│                                                      │
+│  ┌────────┐   ┌─────────────┐   ┌───────────────┐  │
+│  │ Router │ → │ Controlador │ → │ Autenticación │  │
+│  │  HTTP  │   │  (Routes)   │   │  JWT + scrypt │  │
+│  └────────┘   └──────┬──────┘   └───────────────┘  │
+│                       │                              │
+│                       ▼                              │
+│            ┌────────────────────┐                    │
+│            │   SQLite Database  │                    │
+│            │   (6 tablas)       │                    │
+│            └────────────────────┘                    │
+└─────────────────────────────────────────────────────┘</div>
+</div>
+
+<!-- SLIDE 4: Tecnologías -->
+<div class="slide">
+  <h2>Stack Tecnológico</h2>
+  <br>
+  <div class="three-cols">
+    <div class="card">
+      <h3>Frontend</h3>
+      <p><span class="badge badge-blue">HTML5</span></p>
+      <p><span class="badge badge-blue">CSS3</span></p>
+      <p><span class="badge badge-blue">JavaScript ES6+</span></p>
+      <p style="margin-top:1rem; font-size:0.9rem; color:#8b949e;">SPA (Single Page Application) sin frameworks</p>
+    </div>
+    <div class="card">
+      <h3>Backend</h3>
+      <p><span class="badge badge-green">Node.js v22</span></p>
+      <p><span class="badge badge-green">HTTP nativo</span></p>
+      <p><span class="badge badge-green">Crypto nativo</span></p>
+      <p style="margin-top:1rem; font-size:0.9rem; color:#8b949e;">Sin dependencias externas (npm)</p>
+    </div>
+    <div class="card">
+      <h3>Base de Datos</h3>
+      <p><span class="badge badge-orange">SQLite</span></p>
+      <p><span class="badge badge-orange">node:sqlite</span></p>
+      <p><span class="badge badge-orange">SQL relacional</span></p>
+      <p style="margin-top:1rem; font-size:0.9rem; color:#8b949e;">Embebida, sin servidor adicional</p>
+    </div>
+  </div>
+  <br>
+  <div class="card" style="margin-top:1rem;">
+    <h3>Seguridad</h3>
+    <span class="badge badge-red">JWT (JSON Web Tokens)</span>
+    <span class="badge badge-red">scrypt (hashing)</span>
+    <span class="badge badge-red">HMAC-SHA256</span>
+    <span class="badge badge-red">Roles (admin/usuario)</span>
+  </div>
+</div>
+
+<!-- SLIDE 5: Base de Datos -->
+<div class="slide">
+  <h2>Base de Datos - Modelo Relacional</h2>
+  <div class="two-cols">
+    <div class="diagram" style="font-size:0.9rem; line-height:1.6;">
+usuarios ──1:N──→ pedidos ──1:N──→ detalle_pedido
+    │                 │                    │
+    │                 │                    │
+    │                 └──1:N──→ seguimiento_envio
+    │
+    │         categorias ──1:N──→ productos
+    │                                │
+    └────────────────────────────────┘
+              (compra)</div>
+    <div>
+      <table>
+        <tr><th>Tabla</th><th>Función</th></tr>
+        <tr><td><code>usuarios</code></td><td>Cuentas y roles</td></tr>
+        <tr><td><code>categorias</code></td><td>Clasificación</td></tr>
+        <tr><td><code>productos</code></td><td>Catálogo + stock</td></tr>
+        <tr><td><code>pedidos</code></td><td>Órdenes de compra</td></tr>
+        <tr><td><code>detalle_pedido</code></td><td>Items por pedido</td></tr>
+        <tr><td><code>seguimiento_envio</code></td><td>Tracking</td></tr>
+      </table>
+      <br>
+      <p style="font-size:1rem;">
+        <span class="highlight">Constraints:</span> Foreign Keys, CHECK, UNIQUE, NOT NULL
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: CRUD -->
+<div class="slide">
+  <h2>Esquema CRUD</h2>
+  <p class="subtitle">Create - Read - Update - Delete</p>
+  <div class="three-cols">
+    <div class="card">
+      <h3 style="color:#7ee787;">Productos</h3>
+      <table style="font-size:0.9rem;">
+        <tr><td><span class="badge badge-green">C</span></td><td>POST /api/productos</td></tr>
+        <tr><td><span class="badge badge-blue">R</span></td><td>GET /api/productos</td></tr>
+        <tr><td><span class="badge badge-orange">U</span></td><td>PUT /api/productos/:id</td></tr>
+        <tr><td><span class="badge badge-red">D</span></td><td>DELETE /api/productos/:id</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="color:#7ee787;">Usuarios</h3>
+      <table style="font-size:0.9rem;">
+        <tr><td><span class="badge badge-green">C</span></td><td>POST /api/auth/registro</td></tr>
+        <tr><td><span class="badge badge-blue">R</span></td><td>GET /api/auth/perfil</td></tr>
+        <tr><td><span class="badge badge-orange">U</span></td><td>PUT /api/auth/perfil</td></tr>
+        <tr><td><span class="badge badge-red">D</span></td><td>DELETE /api/admin/usuarios/:id</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="color:#7ee787;">Pedidos</h3>
+      <table style="font-size:0.9rem;">
+        <tr><td><span class="badge badge-green">C</span></td><td>POST /api/pedidos</td></tr>
+        <tr><td><span class="badge badge-blue">R</span></td><td>GET /api/pedidos/:id</td></tr>
+        <tr><td><span class="badge badge-orange">U</span></td><td>PUT /api/pedidos/:id/estado</td></tr>
+        <tr><td><span class="badge badge-red">D</span></td><td>DELETE /api/pedidos/:id</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: Autenticación -->
+<div class="slide">
+  <h2>Sistema de Autenticación</h2>
+  <div class="two-cols">
+    <div>
+      <h3>Registro</h3>
+      <p style="font-size:1.1rem;">
+        <span class="badge badge-blue">1</span> Usuario envía datos + contraseña<br><br>
+        <span class="badge badge-blue">2</span> Se genera salt aleatorio (16 bytes)<br><br>
+        <span class="badge badge-blue">3</span> Se hashea con <code>scrypt</code> (irreversible)<br><br>
+        <span class="badge badge-blue">4</span> Se guarda <code>salt:hash</code> en la DB<br><br>
+        <span class="badge badge-blue">5</span> Se genera token JWT y se devuelve
+      </p>
+    </div>
+    <div>
+      <h3>Login y Autorización</h3>
+      <p style="font-size:1.1rem;">
+        <span class="badge badge-green">1</span> Usuario envía email + contraseña<br><br>
+        <span class="badge badge-green">2</span> Se busca el usuario en la DB<br><br>
+        <span class="badge badge-green">3</span> Se verifica el hash con <code>timingSafeEqual</code><br><br>
+        <span class="badge badge-green">4</span> Se genera JWT con rol (usuario/admin)<br><br>
+        <span class="badge badge-green">5</span> El token se envía en cada petición
+      </p>
+    </div>
+  </div>
+  <br>
+  <div class="card" style="margin-top:1rem;">
+    <p style="font-size:1rem;"><span class="highlight">Token JWT:</span> Header.Payload.Firma → Firmado con HMAC-SHA256 → Expira en 24hs</p>
+  </div>
+</div>
+
+<!-- SLIDE 8: Seguimiento de Envío -->
+<div class="slide">
+  <h2>Seguimiento de Envíos</h2>
+  <p class="subtitle">Timeline completo del pedido</p>
+  <div class="two-cols">
+    <div>
+      <h3>Flujo de Estados</h3>
+      <div class="diagram" style="font-size:1rem;">
+  PENDIENTE
+      │
+      ▼
+  CONFIRMADO
+      │
+      ▼
+  PROCESANDO
+      │
+      ▼
+   ENVIADO
+      │
+      ▼
+  ENTREGADO
+
+
+  * En cualquier momento
+    (antes de envío):
+      → CANCELADO</div>
+    </div>
+    <div>
+      <h3>Cada registro incluye:</h3>
+      <ul>
+        <li><span class="highlight">Estado</span> - Fase actual del pedido</li>
+        <li><span class="highlight">Descripción</span> - Detalle del evento</li>
+        <li><span class="highlight">Ubicación</span> - Dónde está el paquete</li>
+        <li><span class="highlight">Fecha/Hora</span> - Timestamp automático</li>
+      </ul>
+      <br>
+      <h3>Funcionalidades:</h3>
+      <ul>
+        <li>El admin actualiza el estado</li>
+        <li>Se registra cada cambio en timeline</li>
+        <li>El usuario ve el historial completo</li>
+        <li>Al cancelar se devuelve el stock</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: Gestión de Stock -->
+<div class="slide">
+  <h2>Gestión de Stock</h2>
+  <div class="two-cols">
+    <div>
+      <h3>Control Automático</h3>
+      <br>
+      <div class="card" style="margin-bottom:1rem;">
+        <h3 style="color:#7ee787;">Al crear un pedido</h3>
+        <pre style="margin:0;">stock = stock - cantidad_pedida
+// Por cada producto del pedido</pre>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <h3 style="color:#ff7b72;">Al cancelar un pedido</h3>
+        <pre style="margin:0;">stock = stock + cantidad_pedida
+// Se restaura el inventario</pre>
+      </div>
+      <div class="card">
+        <h3 style="color:#ffa657;">Validación</h3>
+        <pre style="margin:0;">if (producto.stock < cantidad) {
+  error: "Stock insuficiente"
+}</pre>
+      </div>
+    </div>
+    <div>
+      <h3>Panel de Admin</h3>
+      <br>
+      <ul>
+        <li>Ver stock de todos los productos</li>
+        <li>Alertas de <span class="accent">bajo stock</span> (≤ 5 unidades)</li>
+        <li>Establecer stock manualmente</li>
+        <li>Agregar unidades al stock existente</li>
+        <li>Historial de movimientos</li>
+      </ul>
+      <br>
+      <h3>Indicadores visuales</h3>
+      <br>
+      <p>
+        <span class="badge badge-green">En stock</span> → Más de 5 unidades<br><br>
+        <span class="badge badge-orange">Bajo stock</span> → 1 a 5 unidades<br><br>
+        <span class="badge badge-red">Sin stock</span> → 0 unidades
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: Estructura de Archivos -->
+<div class="slide">
+  <h2>Estructura del Proyecto</h2>
+  <div class="two-cols">
+    <div>
+      <pre style="font-size:1.05rem; line-height:1.8;">
+Instrumentodo/
+│
+├── public/              <span style="color:#7ee787;">← FRONTEND</span>
+│   ├── index.html       <span style="color:#8b949e;">SPA principal</span>
+│   ├── css/styles.css   <span style="color:#8b949e;">Estilos</span>
+│   ├── js/app.js        <span style="color:#8b949e;">Lógica cliente</span>
+│   └── img/*.svg        <span style="color:#8b949e;">Imágenes</span>
+│
+├── src/                 <span style="color:#ffa657;">← BACKEND</span>
+│   ├── server.js        <span style="color:#8b949e;">Servidor HTTP</span>
+│   ├── database.js      <span style="color:#8b949e;">Esquema DB</span>
+│   ├── auth.js          <span style="color:#8b949e;">Autenticación</span>
+│   ├── router.js        <span style="color:#8b949e;">Mini-framework</span>
+│   └── routes/
+│       ├── auth.routes.js
+│       ├── productos.routes.js
+│       └── pedidos.routes.js
+│
+├── data/                <span style="color:#ff7b72;">← DATABASE</span>
+│   └── instrumentodo.db
+│
+└── package.json</pre>
+    </div>
+    <div>
+      <h3>Separación de responsabilidades</h3>
+      <br>
+      <div class="card" style="margin-bottom:1rem;">
+        <h3 style="color:#7ee787;">public/ (Vista)</h3>
+        <p>Interfaz de usuario - Lo que el cliente ve y con lo que interactúa</p>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <h3 style="color:#ffa657;">src/ (Controlador + Modelo)</h3>
+        <p>Lógica de negocio, reglas de validación, acceso a datos</p>
+      </div>
+      <div class="card">
+        <h3 style="color:#ff7b72;">data/ (Persistencia)</h3>
+        <p>Almacenamiento permanente de toda la información del sistema</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: Demo -->
+<div class="slide">
+  <h2>Demostración</h2>
+  <p class="subtitle">Funcionalidades del sistema</p>
+  <br>
+  <div class="three-cols">
+    <div class="card">
+      <h3 style="color:#58a6ff;">Usuario</h3>
+      <ul style="font-size:1rem;">
+        <li>Registrarse / Login</li>
+        <li>Navegar catálogo</li>
+        <li>Buscar y filtrar</li>
+        <li>Agregar al carrito</li>
+        <li>Realizar pedido</li>
+        <li>Ver seguimiento</li>
+        <li>Cancelar pedido</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:#ffa657;">Administrador</h3>
+      <ul style="font-size:1rem;">
+        <li>Dashboard estadísticas</li>
+        <li>CRUD de productos</li>
+        <li>Gestionar stock</li>
+        <li>Gestionar pedidos</li>
+        <li>Actualizar envíos</li>
+        <li>Gestionar usuarios</li>
+        <li>Cambiar roles</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:#7ee787;">Credenciales Demo</h3>
+      <br>
+      <p style="font-size:1rem;"><span class="highlight">Admin:</span></p>
+      <p style="font-size:0.9rem;">admin@instrumentodo.com</p>
+      <p style="font-size:0.9rem;">admin123</p>
+      <br>
+      <p style="font-size:1rem;"><span class="highlight">URL:</span></p>
+      <p style="font-size:0.9rem;">http://localhost:3000</p>
+      <br>
+      <p style="font-size:1rem;"><span class="highlight">Ejecutar:</span></p>
+      <p style="font-size:0.9rem;">node src/server.js</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: Conclusiones -->
+<div class="slide">
+  <h2>Conclusiones</h2>
+  <br>
+  <div class="two-cols">
+    <div>
+      <h3>Logros del Proyecto</h3>
+      <ul>
+        <li>Sistema completo y funcional</li>
+        <li>CRUD en las 3 entidades principales</li>
+        <li>Seguridad con JWT y hashing</li>
+        <li>Control automático de inventario</li>
+        <li>Tracking de envíos en tiempo real</li>
+        <li>Interfaz responsive y moderna</li>
+        <li>0 dependencias externas</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aspectos Técnicos Destacados</h3>
+      <ul>
+        <li>Arquitectura MVC bien definida</li>
+        <li>API REST con 20+ endpoints</li>
+        <li>Base de datos relacional normalizada</li>
+        <li>Autenticación basada en tokens</li>
+        <li>Validaciones de entrada</li>
+        <li>Soft delete (no se pierde data)</li>
+        <li>SPA con navegación fluida</li>
+      </ul>
+    </div>
+  </div>
+  <br><br>
+  <div class="card" style="text-align:center; padding:2rem;">
+    <p style="font-size:1.5rem; color:#58a6ff; font-weight:600;">
+      Repositorio: github.com/Emilianottorres/Instrumentodo
+    </p>
+  </div>
+</div>
+
+<!-- Navegación -->
+<div class="nav">
+  <button onclick="prevSlide()">← Anterior</button>
+  <button onclick="nextSlide()">Siguiente →</button>
+</div>
+<div class="counter" id="counter">1 / 12</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+
+  function showSlide(n) {
+    slides[current].classList.remove('active');
+    current = (n + total) % total;
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent = `${current + 1} / ${total}`;
+  }
+
+  function nextSlide() { showSlide(current + 1); }
+  function prevSlide() { showSlide(current - 1); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  });
+</script>
+</body>
+</html>
