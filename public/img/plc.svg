@@ -1,0 +1,36 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cuerpo del PLC -->
+  <rect x="30" y="40" width="140" height="100" rx="5" fill="#e8e8e8" stroke="#333" stroke-width="2"/>
+  <!-- Panel frontal -->
+  <rect x="40" y="50" width="120" height="80" rx="3" fill="#263238"/>
+  <!-- LEDs de estado -->
+  <circle cx="55" cy="62" r="3" fill="#4caf50"/>
+  <circle cx="65" cy="62" r="3" fill="#4caf50"/>
+  <circle cx="75" cy="62" r="3" fill="#ff9800"/>
+  <circle cx="85" cy="62" r="3" fill="#f44336"/>
+  <circle cx="95" cy="62" r="3" fill="#4caf50"/>
+  <circle cx="105" cy="62" r="3" fill="#4caf50"/>
+  <circle cx="115" cy="62" r="3" fill="#757575"/>
+  <circle cx="125" cy="62" r="3" fill="#757575"/>
+  <!-- Display -->
+  <rect x="50" y="72" width="60" height="25" rx="2" fill="#1b5e20"/>
+  <text x="80" y="88" text-anchor="middle" font-size="9" fill="#76ff03" font-family="monospace">RUN</text>
+  <!-- Puertos -->
+  <rect x="120" y="75" width="30" height="12" rx="2" fill="#37474f" stroke="#546e7a" stroke-width="1"/>
+  <rect x="120" y="92" width="30" height="12" rx="2" fill="#37474f" stroke="#546e7a" stroke-width="1"/>
+  <!-- Etiquetas puertos -->
+  <text x="135" y="84" text-anchor="middle" font-size="5" fill="#90a4ae">ETHERNET</text>
+  <text x="135" y="101" text-anchor="middle" font-size="5" fill="#90a4ae">PROFINET</text>
+  <!-- Entradas/Salidas arriba -->
+  <rect x="45" y="105" width="8" height="15" fill="#ff6f00"/>
+  <rect x="57" y="105" width="8" height="15" fill="#ff6f00"/>
+  <rect x="69" y="105" width="8" height="15" fill="#ff6f00"/>
+  <rect x="81" y="105" width="8" height="15" fill="#2196f3"/>
+  <rect x="93" y="105" width="8" height="15" fill="#2196f3"/>
+  <rect x="105" y="105" width="8" height="15" fill="#2196f3"/>
+  <!-- Texto inferior -->
+  <text x="100" y="155" text-anchor="middle" font-size="9" font-weight="bold" fill="#1a237e">SIEMENS S7-1200</text>
+  <text x="100" y="168" text-anchor="middle" font-size="7" fill="#666">PLC Compacto 24 E/S</text>
+  <!-- Riel DIN -->
+  <rect x="25" y="140" width="150" height="5" fill="#9e9e9e" stroke="#757575" stroke-width="1"/>
+</svg>

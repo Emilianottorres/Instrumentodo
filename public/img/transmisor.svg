@@ -1,0 +1,29 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Antena/Sonda -->
+  <rect x="96" y="10" width="8" height="80" fill="#bdbdbd" stroke="#333" stroke-width="1.5"/>
+  <circle cx="100" cy="10" r="5" fill="#ff6f00"/>
+  <!-- Ondas radar -->
+  <path d="M85 25 Q100 15 115 25" stroke="#ff6f00" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M78 35 Q100 20 122 35" stroke="#ff6f00" stroke-width="1" fill="none" opacity="0.3"/>
+  <!-- Cabezal electrónico -->
+  <rect x="65" y="85" width="70" height="55" rx="8" fill="#1a237e" stroke="#0d1757" stroke-width="2"/>
+  <!-- Display -->
+  <rect x="75" y="93" width="50" height="20" rx="2" fill="#263238"/>
+  <text x="100" y="106" text-anchor="middle" font-size="9" fill="#00e676" font-family="monospace">78.5%</text>
+  <!-- LEDs -->
+  <circle cx="80" cy="120" r="3" fill="#4caf50"/>
+  <circle cx="90" cy="120" r="3" fill="#4caf50"/>
+  <circle cx="100" cy="120" r="3" fill="#757575"/>
+  <circle cx="110" cy="120" r="3" fill="#757575"/>
+  <!-- Conexión proceso -->
+  <rect x="85" y="140" width="30" height="15" rx="3" fill="#78909c" stroke="#333" stroke-width="1.5"/>
+  <!-- Brida -->
+  <rect x="75" y="155" width="50" height="8" fill="#90a4ae" stroke="#333" stroke-width="1"/>
+  <circle cx="80" cy="159" r="2" fill="#333"/>
+  <circle cx="120" cy="159" r="2" fill="#333"/>
+  <!-- Tanque (representación) -->
+  <rect x="60" y="163" width="80" height="25" rx="3" fill="#e3f2fd" stroke="#1a237e" stroke-width="1" stroke-dasharray="3"/>
+  <rect x="60" y="175" width="80" height="13" rx="0" fill="#bbdefb" opacity="0.7"/>
+  <!-- Texto -->
+  <text x="100" y="198" text-anchor="middle" font-size="7" fill="#666">VEGA VEGAFLEX 81</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cuerpo del variador -->
+  <rect x="45" y="25" width="110" height="155" rx="5" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  <!-- Panel frontal -->
+  <rect x="55" y="35" width="90" height="135" rx="3" fill="#37474f"/>
+  <!-- Display -->
+  <rect x="65" y="45" width="70" height="35" rx="3" fill="#263238" stroke="#546e7a" stroke-width="1"/>
+  <text x="100" y="60" text-anchor="middle" font-size="7" fill="#81c784" font-family="monospace">FREQ</text>
+  <text x="100" y="75" text-anchor="middle" font-size="14" fill="#76ff03" font-family="monospace">50.0</text>
+  <text x="130" y="75" font-size="7" fill="#a5d6a7">Hz</text>
+  <!-- Teclado -->
+  <rect x="70" y="90" width="18" height="12" rx="2" fill="#4caf50"/>
+  <rect x="92" y="90" width="18" height="12" rx="2" fill="#f44336"/>
+  <rect x="114" y="90" width="18" height="12" rx="2" fill="#2196f3"/>
+  <text x="79" y="99" text-anchor="middle" font-size="5" fill="white">RUN</text>
+  <text x="101" y="99" text-anchor="middle" font-size="5" fill="white">STOP</text>
+  <text x="123" y="99" text-anchor="middle" font-size="5" fill="white">MENU</text>
+  <!-- Potenciómetro -->
+  <circle cx="100" cy="120" r="12" fill="#555" stroke="#333" stroke-width="1.5"/>
+  <circle cx="100" cy="120" r="8" fill="#444"/>
+  <line x1="100" y1="112" x2="100" y2="116" stroke="white" stroke-width="1.5"/>
+  <!-- Bornes inferiores -->
+  <rect x="65" y="145" width="8" height="15" fill="#ff6f00"/>
+  <rect x="78" y="145" width="8" height="15" fill="#ff6f00"/>
+  <rect x="91" y="145" width="8" height="15" fill="#ff6f00"/>
+  <rect x="108" y="145" width="8" height="15" fill="#2196f3"/>
+  <rect x="121" y="145" width="8" height="15" fill="#2196f3"/>
+  <rect x="134" y="145" width="8" height="15" fill="#2196f3"/>
+  <!-- Etiquetas bornes -->
+  <text x="69" y="165" font-size="4" fill="white">R</text>
+  <text x="82" y="165" font-size="4" fill="white">S</text>
+  <text x="95" y="165" font-size="4" fill="white">T</text>
+  <text x="112" y="165" font-size="4" fill="white">U</text>
+  <text x="125" y="165" font-size="4" fill="white">V</text>
+  <text x="138" y="165" font-size="4" fill="white">W</text>
+  <!-- Ventilación -->
+  <rect x="60" y="170" width="80" height="5" fill="#444"/>
+  <line x1="65" y1="172" x2="135" y2="172" stroke="#555" stroke-width="0.5" stroke-dasharray="2"/>
+  <!-- Texto -->
+  <text x="100" y="190" text-anchor="middle" font-size="8" font-weight="bold" fill="#1a237e">ABB ACS580</text>
+</svg>

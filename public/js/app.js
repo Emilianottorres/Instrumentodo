@@ -207,11 +207,12 @@ function renderProducts(products) {
     return `
       <div class="product-card">
         <div class="product-img">
+          ${p.imagen_url ? `<img src="${p.imagen_url}" alt="${p.nombre}" style="width:100%;height:100%;object-fit:contain;padding:0.5rem;">` : `
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="32" cy="32" r="28" stroke="#1a237e" stroke-width="2" opacity="0.3"/>
             <path d="M32 12 L32 32 L48 32" stroke="#1a237e" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
             <circle cx="32" cy="32" r="3" fill="#1a237e" opacity="0.5"/>
-          </svg>
+          </svg>`}
         </div>
         <div class="product-info">
           <span class="product-category">${p.categoria_nombre || 'General'}</span>

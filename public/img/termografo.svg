@@ -1,0 +1,31 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cuerpo cámara -->
+  <rect x="30" y="55" width="140" height="90" rx="10" fill="#333"/>
+  <rect x="35" y="60" width="130" height="80" rx="7" fill="#424242"/>
+  <!-- Lente -->
+  <circle cx="55" cy="100" r="20" fill="#1a237e" stroke="#555"/>
+  <circle cx="55" cy="100" r="14" fill="#263238"/>
+  <circle cx="55" cy="100" r="8" fill="#37474f"/>
+  <circle cx="52" cy="96" r="3" fill="#546e7a" opacity="0.5"/>
+  <!-- Pantalla -->
+  <rect x="85" y="68" width="70" height="55" rx="3" fill="#111"/>
+  <!-- Imagen térmica -->
+  <rect x="88" y="71" width="64" height="49" fill="#1a237e"/>
+  <rect x="88" y="95" width="64" height="25" fill="#4a148c"/>
+  <rect x="100" y="80" width="20" height="30" fill="#f44336"/>
+  <rect x="105" y="85" width="10" height="15" fill="#ffeb3b"/>
+  <circle cx="110" cy="90" r="5" fill="#ff6f00"/>
+  <!-- Temperatura -->
+  <text x="92" y="78" font-size="6" fill="#76ff03">MAX: 245C</text>
+  <text x="92" y="116" font-size="6" fill="#29b6f6">MIN: 18C</text>
+  <!-- Botones -->
+  <circle cx="90" cy="135" r="4" fill="#4caf50"/>
+  <circle cx="102" cy="135" r="4" fill="#555"/>
+  <circle cx="114" cy="135" r="4" fill="#555"/>
+  <!-- Gatillo -->
+  <rect x="40" y="145" width="30" height="35" rx="5" fill="#444"/>
+  <rect x="48" y="155" width="14" height="20" rx="3" fill="#333"/>
+  <!-- Texto -->
+  <text x="100" y="195" text-anchor="middle" font-size="8"
+    font-weight="bold" fill="#1a237e">FLIR E96</text>
+</svg>
