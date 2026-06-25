@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstrumenTodo - Instrumentos Industriales</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="navigateTo('catalogo')">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14" stroke="white" stroke-width="2"/>
+        <path d="M16 6 L16 16 L24 16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2" fill="white"/>
+      </svg>
+      InstrumenTodo
+    </div>
+    <ul class="navbar-nav">
+      <li><a href="#" onclick="navigateTo('catalogo')">Catálogo</a></li>
+      <li id="nav-carrito"><a href="#" onclick="navigateTo('carrito')">Carrito <span class="nav-badge" id="cart-count">0</span></a></li>
+      <li id="nav-pedidos" class="hidden"><a href="#" onclick="navigateTo('mis-pedidos')">Mis Pedidos</a></li>
+      <li id="nav-admin" class="hidden"><a href="#" onclick="navigateTo('admin')">Admin</a></li>
+      <li id="nav-login"><a href="#" onclick="navigateTo('login')">Iniciar Sesión</a></li>
+      <li id="nav-user" class="hidden">
+        <button onclick="navigateTo('perfil')" id="nav-username">Usuario</button>
+      </li>
+      <li id="nav-logout" class="hidden">
+        <button onclick="logout()">Salir</button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Page: Catálogo -->
+  <div class="page active" id="page-catalogo">
+    <div class="container">
+      <div class="hero">
+        <h1>Instrumentos Industriales</h1>
+        <p>Equipos de medición, control y automatización de las mejores marcas del mundo</p>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Buscar instrumentos..." oninput="filterProducts()">
+        <select id="category-filter" onchange="filterProducts()">
+          <option value="">Todas las categorías</option>
+        </select>
+        <select id="sort-filter" onchange="filterProducts()">
+          <option value="">Ordenar por</option>
+          <option value="precio_asc">Precio: menor a mayor</option>
+          <option value="precio_desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre A-Z</option>
+          <option value="nuevo">Más recientes</option>
+        </select>
+      </div>
+
+      <div class="grid grid-3" id="products-grid">
+        <!-- Products rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Page: Carrito -->
+  <div class="page" id="page-carrito">
+    <div class="container">
+      <h2 class="mb-2">Carrito de Compras</h2>
+      <div class="card">
+        <div id="cart-items">
+          <p class="card-body text-center" style="color: var(--gray);">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-total" id="cart-total" style="display:none;">
+          Total: $<span id="cart-total-amount">0.00</span>
+        </div>
+        <div class="card-body" id="cart-actions" style="display:none;">
+          <button class="btn btn-primary btn-lg" onclick="showCheckout()">Proceder al Pago</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page: Login/Register -->
+  <div class="page" id="page-login">
+    <div class="container" style="max-width: 450px; margin: 0 auto; padding-top: 2rem;">
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+          <button class="tab" onclick="switchAuthTab('registro')">Registrarse</button>
+        </div>
+        
+        <!-- Login Form -->
+        <div class="card-body" id="form-login">
+          <div id="login-error" class="alert alert-danger hidden"></div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" id="login-email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña">
+          </div>
+          <button class="btn btn-primary btn-lg" style="width:100%" onclick="doLogin()">Ingresar</button>
+          <p class="mt-2 text-center" style="font-size:0.85rem; color:var(--gray);">
+            Admin demo: admin@instrumentodo.com / admin123
+          </p>
+        </div>
+
+        <!-- Register Form -->
+        <div class="card-body hidden" id="form-registro">
+          <div id="register-error" class="alert alert-danger hidden"></div>
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" class="form-control" id="reg-nombre" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" id="reg-email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="form-group">
+            <label>Contraseña (mínimo 6 caracteres)</label>
+            <input type="password" class="form-control" id="reg-password" placeholder="Contraseña segura">
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="text" class="form-control" id="reg-telefono" placeholder="Opcional">
+          </div>
+          <div class="form-group">
+            <label>Ciudad</label>
+            <input type="text" class="form-control" id="reg-ciudad" placeholder="Tu ciudad">
+          </div>
+          <button class="btn btn-primary btn-lg" style="width:100%" onclick="doRegister()">Crear Cuenta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page: Perfil -->
+  <div class="page" id="page-perfil">
+    <div class="container" style="max-width: 500px; margin: 0 auto;">
+      <h2 class="mb-2">Mi Perfil</h2>
+      <div class="card">
+        <div class="card-body">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" class="form-control" id="perfil-nombre">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" id="perfil-email" disabled>
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="text" class="form-control" id="perfil-telefono">
+          </div>
+          <div class="form-group">
+            <label>Dirección</label>
+            <input type="text" class="form-control" id="perfil-direccion">
+          </div>
+          <div class="form-group">
+            <label>Ciudad</label>
+            <input type="text" class="form-control" id="perfil-ciudad">
+          </div>
+          <button class="btn btn-primary" onclick="updateProfile()">Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page: Mis Pedidos -->
+  <div class="page" id="page-mis-pedidos">
+    <div class="container">
+      <h2 class="mb-2">Mis Pedidos</h2>
+      <div id="orders-list">
+        <p class="text-center" style="color: var(--gray); padding: 2rem;">Cargando pedidos...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page: Detalle Pedido -->
+  <div class="page" id="page-pedido-detalle">
+    <div class="container" style="max-width: 800px; margin: 0 auto;">
+      <button class="btn btn-outline mb-2" onclick="navigateTo('mis-pedidos')">← Volver a mis pedidos</button>
+      <div id="order-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Page: Admin Panel -->
+  <div class="page" id="page-admin">
+    <div class="container">
+      <h2 class="mb-2">Panel de Administración</h2>
+      
+      <div class="stats-grid" id="admin-stats"></div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchAdminTab('productos')">Productos</button>
+        <button class="tab" onclick="switchAdminTab('pedidos')">Pedidos</button>
+        <button class="tab" onclick="switchAdminTab('usuarios')">Usuarios</button>
+      </div>
+
+      <!-- Admin: Productos -->
+      <div id="admin-tab-productos">
+        <div class="d-flex flex-between flex-center mb-2">
+          <h3>Gestión de Productos</h3>
+          <button class="btn btn-primary" onclick="showProductModal()">+ Nuevo Producto</button>
+        </div>
+        <div class="card">
+          <div class="table-responsive">
+            <table id="admin-products-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Marca</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Pedidos -->
+      <div id="admin-tab-pedidos" class="hidden">
+        <h3 class="mb-2">Gestión de Pedidos</h3>
+        <div class="card">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Cliente</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Usuarios -->
+      <div id="admin-tab-usuarios" class="hidden">
+        <h3 class="mb-2">Gestión de Usuarios</h3>
+        <div class="card">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Email</th>
+                  <th>Rol</th>
+                  <th>Registro</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Checkout -->
+  <div class="modal-overlay" id="modal-checkout">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Datos de Envío</h3>
+        <button class="modal-close" onclick="closeModal('modal-checkout')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Dirección de envío *</label>
+          <input type="text" class="form-control" id="checkout-direccion" placeholder="Av. Ejemplo 1234, Piso 2">
+        </div>
+        <div class="form-group">
+          <label>Ciudad *</label>
+          <input type="text" class="form-control" id="checkout-ciudad" placeholder="Buenos Aires">
+        </div>
+        <div class="form-group">
+          <label>Teléfono de contacto</label>
+          <input type="text" class="form-control" id="checkout-telefono" placeholder="+54 11 1234-5678">
+        </div>
+        <div class="form-group">
+          <label>Notas adicionales</label>
+          <textarea class="form-control" id="checkout-notas" placeholder="Instrucciones especiales de entrega..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-checkout')">Cancelar</button>
+        <button class="btn btn-primary" onclick="placeOrder()">Confirmar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Producto (Admin) -->
+  <div class="modal-overlay" id="modal-product">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="product-modal-title">Nuevo Producto</h3>
+        <button class="modal-close" onclick="closeModal('modal-product')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="prod-edit-id">
+        <div class="form-group">
+          <label>Nombre *</label>
+          <input type="text" class="form-control" id="prod-nombre">
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea class="form-control" id="prod-descripcion"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Precio *</label>
+          <input type="number" class="form-control" id="prod-precio" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" class="form-control" id="prod-stock" min="0">
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select class="form-control" id="prod-categoria"></select>
+        </div>
+        <div class="form-group">
+          <label>Marca</label>
+          <input type="text" class="form-control" id="prod-marca">
+        </div>
+        <div class="form-group">
+          <label>Modelo</label>
+          <input type="text" class="form-control" id="prod-modelo">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-product')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveProduct()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Estado Pedido (Admin) -->
+  <div class="modal-overlay" id="modal-order-status">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Actualizar Estado del Pedido</h3>
+        <button class="modal-close" onclick="closeModal('modal-order-status')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="order-status-id">
+        <div class="form-group">
+          <label>Nuevo Estado</label>
+          <select class="form-control" id="order-new-status">
+            <option value="pendiente">Pendiente</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="procesando">Procesando</option>
+            <option value="enviado">Enviado</option>
+            <option value="entregado">Entregado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <input type="text" class="form-control" id="order-status-desc" placeholder="Detalle del cambio...">
+        </div>
+        <div class="form-group">
+          <label>Ubicación</label>
+          <input type="text" class="form-control" id="order-status-ubicacion" placeholder="Centro de distribución...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-order-status')">Cancelar</button>
+        <button class="btn btn-primary" onclick="updateOrderStatus()">Actualizar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
